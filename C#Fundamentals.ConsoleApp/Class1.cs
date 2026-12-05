@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text;
+using static C_Fundamentals.ConsoleApp.Program1;
 
 namespace C_Fundamentals.ConsoleApp
 {
@@ -10,33 +7,25 @@ namespace C_Fundamentals.ConsoleApp
     {
         static void Main(string[] args)
         {
-            Console.WriteLine(TimeFormat.FormatDuration(60));
+            int[] nums = { 1, 1, 0, 1, 1, 1 };
+            Program1 program = new Program1();
+            int result = program.FindMaxConsecutiveOnes(nums);
+            Console.WriteLine(result);
         }
-    }
-    public static class TimeFormat
-    {
-        public static string FormatDuration(int seconds)
+        public int FindMaxConsecutiveOnes(int[] nums)
         {
-            if (seconds == 0) return "now";
-            var timeUnits = new Dictionary<string, int>
+            int maxCount = 1;
+            int current = 0;
+
+            for (int i = 0; i < nums.Length; i++)
             {
-                { "year", 31536000},
-                { "day", 86400},
-                { "hour", 3600},
-                { "minute", 60},
-                { "second", 1 }
-            };
-            var parts = new List<string>();
-            foreach (var unit in timeUnits)
-            {
-                var unitValue = seconds / unit.Value;
-                if (unitValue > 0)
+                if (nums[current] == nums[maxCount])
                 {
-                    parts.Add($"{unitValue} {unit.Key}{(unitValue > 1 ? "s" : "")}");
-                    seconds -= unitValue * unit.Value;
+                    maxCount++;
                 }
+                current++;
             }
-            return string.Join(", ", parts.Take(parts.Count - 1)) + (parts.Count > 1 ? " and " : "") + parts.Last();
+            return maxCount;
         }
     }
 }
