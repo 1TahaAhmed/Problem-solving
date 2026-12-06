@@ -1,7 +1,4 @@
-﻿using System.Text;
-using static C_Fundamentals.ConsoleApp.Program1;
-
-namespace C_Fundamentals.ConsoleApp
+﻿namespace C_Fundamentals.ConsoleApp
 {
     internal class Program1
     {
@@ -11,23 +8,49 @@ namespace C_Fundamentals.ConsoleApp
         }
         public static int[] ReplaceElements(int[] arr)
         {
-            var MyList = new List<int>();
+            //if (arr.Length == 1)
+            //{
+            //    return new int[]{-1};
+            //}
 
-            int current = 0;
+            //var MyList = new List<int>();
 
-            for (int i = 0; i < arr.Length; i++) 
+            //int current = 0;
+
+            //for (int i = 0; i < arr.Length; i++) 
+            //{
+            //    for(int j = i + 1; j < arr.Length; j++)
+            //    {
+            //        if (arr[j] > current)
+            //        {
+            //            current = arr[j];
+            //        }
+            //    }
+            //    MyList.Add(current);
+            //    current = 0;
+
+            //    if (MyList[MyList.Count - 1] == 0)
+            //    {
+            //        MyList[MyList.Count - 1] = -1;
+            //    }
+            //}
+            //return MyList.ToArray();
+
+            int globalLargest = arr[arr.Length - 1];
+
+            for(int i = arr.Length - 2; i >= 0; i--)
             {
-                for(int j = i + 1; j < arr.Length; j++)
+                int temp = globalLargest;
+
+                if(arr[i] > globalLargest)
                 {
-                    if(arr[j] > current)
-                    {
-                        current = arr[j];
-                    }
+                    globalLargest = arr[i];
                 }
-                MyList.Add(current);
-                current = 0;
+
+                arr[i] = temp;
             }
-            return MyList.ToArray();
+            arr[arr.Length - 1] = -1;
+            return arr;
         }
     }
 }
