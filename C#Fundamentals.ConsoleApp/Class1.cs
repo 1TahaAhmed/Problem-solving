@@ -4,53 +4,18 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine(string.Join(", ", ReplaceElements(new int[]{ 17, 18, 5, 4, 6, 1 })));
         }
-        public static int[] ReplaceElements(int[] arr)
+        public int[] GetConcatenation(int[] nums)
         {
-            //if (arr.Length == 1)
-            //{
-            //    return new int[]{-1};
-            //}
+            int[] ints = new int[nums.Length * 2];
 
-            //var MyList = new List<int>();
-
-            //int current = 0;
-
-            //for (int i = 0; i < arr.Length; i++) 
-            //{
-            //    for(int j = i + 1; j < arr.Length; j++)
-            //    {
-            //        if (arr[j] > current)
-            //        {
-            //            current = arr[j];
-            //        }
-            //    }
-            //    MyList.Add(current);
-            //    current = 0;
-
-            //    if (MyList[MyList.Count - 1] == 0)
-            //    {
-            //        MyList[MyList.Count - 1] = -1;
-            //    }
-            //}
-            //return MyList.ToArray();
-
-            int globalLargest = arr[arr.Length - 1];
-
-            for(int i = arr.Length - 2; i >= 0; i--)
+            for(int i = 0; i < nums.Length; i++)
             {
-                int temp = globalLargest;
+                ints[i] = nums[i];
 
-                if(arr[i] > globalLargest)
-                {
-                    globalLargest = arr[i];
-                }
-
-                arr[i] = temp;
+                ints[nums.Length + 1] = nums[i];
             }
-            arr[arr.Length - 1] = -1;
-            return arr;
+            return ints;
         }
     }
 }
