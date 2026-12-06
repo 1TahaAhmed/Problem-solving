@@ -7,25 +7,27 @@ namespace C_Fundamentals.ConsoleApp
     {
         static void Main(string[] args)
         {
-            int[] nums = { 1, 1, 0, 1, 1, 1 };
-            Program1 program = new Program1();
-            int result = program.FindMaxConsecutiveOnes(nums);
-            Console.WriteLine(result);
+            Console.WriteLine(string.Join(", ", ReplaceElements(new int[]{ 17, 18, 5, 4, 6, 1 })));
         }
-        public int FindMaxConsecutiveOnes(int[] nums)
+        public static int[] ReplaceElements(int[] arr)
         {
-            int maxCount = 1;
+            var MyList = new List<int>();
+
             int current = 0;
 
-            for (int i = 0; i < nums.Length; i++)
+            for (int i = 0; i < arr.Length; i++) 
             {
-                if (nums[current] == nums[maxCount])
+                for(int j = i + 1; j < arr.Length; j++)
                 {
-                    maxCount++;
+                    if(arr[j] > current)
+                    {
+                        current = arr[j];
+                    }
                 }
-                current++;
+                MyList.Add(current);
+                current = 0;
             }
-            return maxCount;
+            return MyList.ToArray();
         }
     }
 }
